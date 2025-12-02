@@ -1,0 +1,21 @@
+{
+  "name": "maria-nas-nuvens",
+  "version": "1.0.0",
+  "description": "Site para coleção de NFTs - Maria nas Nuvens",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 8080 -o",
+    "dev": "npx http-server . -p 8080 -o"
+  },
+  "keywords": [
+    "nft",
+    "opensea",
+    "web3",
+    "blockchain"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
+

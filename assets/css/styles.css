@@ -1,0 +1,734 @@
+:root {
+    /* Cores vibrantes e alegres para público infantil */
+    --primary: #ff6b9d;
+    --primary-dark: #ff4d7a;
+    --secondary: #a8e6cf;
+    --accent: #ffd93d;
+    --accent-2: #ff9a9e;
+    --accent-3: #c5c5ff;
+    
+    /* Fundo de céu */
+    --bg: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 50%, #fff5e6 100%);
+    --bg-solid: #e0f6ff;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --bg-card-hover: rgba(255, 255, 255, 1);
+    
+    /* Textos */
+    --text: #2c3e50;
+    --text-muted: #5a6c7d;
+    --text-light: #ffffff;
+    
+    /* Bordas e sombras */
+    --border: rgba(255, 255, 255, 0.5);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 40px rgba(255, 107, 157, 0.3);
+    
+    /* Gradientes */
+    --gradient: linear-gradient(135deg, #ff6b9d 0%, #c5c5ff 50%, #a8e6cf 100%);
+    --gradient-rainbow: linear-gradient(135deg, #ff6b9d, #ffd93d, #a8e6cf, #c5c5ff);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Nuvens esfumaçadas no topo */
+.clouds-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    opacity: 0.9;
+    filter: blur(1px);
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+}
+
+/* Nuvem 1 - Grande */
+.cloud1 {
+    width: 200px;
+    height: 80px;
+    top: 50px;
+    left: 10%;
+    animation: floatCloud1 20s ease-in-out infinite;
+}
+
+.cloud1::before {
+    width: 100px;
+    height: 100px;
+    top: -50px;
+    left: 20px;
+}
+
+.cloud1::after {
+    width: 120px;
+    height: 120px;
+    top: -60px;
+    right: 20px;
+}
+
+/* Nuvem 2 - Média */
+.cloud2 {
+    width: 150px;
+    height: 60px;
+    top: 80px;
+    left: 50%;
+    animation: floatCloud2 25s ease-in-out infinite;
+}
+
+.cloud2::before {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: 15px;
+}
+
+.cloud2::after {
+    width: 90px;
+    height: 90px;
+    top: -45px;
+    right: 15px;
+}
+
+/* Nuvem 3 - Pequena */
+.cloud3 {
+    width: 120px;
+    height: 50px;
+    top: 120px;
+    left: 75%;
+    animation: floatCloud3 18s ease-in-out infinite;
+}
+
+.cloud3::before {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 10px;
+}
+
+.cloud3::after {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    right: 10px;
+}
+
+/* Nuvem 4 - Extra */
+.cloud4 {
+    width: 100px;
+    height: 40px;
+    top: 30px;
+    left: 30%;
+    animation: floatCloud4 22s ease-in-out infinite;
+}
+
+.cloud4::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 8px;
+}
+
+.cloud4::after {
+    width: 55px;
+    height: 55px;
+    top: -28px;
+    right: 8px;
+}
+
+/* Animações das nuvens */
+@keyframes floatCloud1 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(30px) translateY(-10px); }
+    50% { transform: translateX(0) translateY(-5px); }
+    75% { transform: translateX(-20px) translateY(-8px); }
+}
+
+@keyframes floatCloud2 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    33% { transform: translateX(-40px) translateY(-12px); }
+    66% { transform: translateX(20px) translateY(-6px); }
+}
+
+@keyframes floatCloud3 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(25px) translateY(-8px); }
+}
+
+@keyframes floatCloud4 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    40% { transform: translateX(-30px) translateY(-10px); }
+    80% { transform: translateX(15px) translateY(-5px); }
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 3px solid var(--accent);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: var(--gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.5px;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn-wallet {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-wallet::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-wallet:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-wallet:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+}
+
+.btn-wallet:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.wallet-connected {
+    background: var(--secondary);
+    color: var(--text);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 300px;
+}
+
+/* Texto MYUNIVERSE atrás da imagem */
+.hero-myuniverse {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(4rem, 15vw, 12rem);
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    text-shadow: 
+        0 0 30px rgba(255, 255, 255, 0.6),
+        0 0 60px rgba(255, 255, 255, 0.4),
+        3px 3px 6px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: myuniverseFloat 4s ease-in-out infinite;
+    line-height: 1;
+}
+
+@keyframes myuniverseFloat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1) translateY(0); }
+    50% { transform: translate(-50%, -50%) scale(1.01) translateY(-5px); }
+}
+
+/* Wrapper da imagem da hero */
+.hero-image-wrapper {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 600px;
+    margin: 2rem auto;
+    animation: imageFloat 3s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.hero-character-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+    animation: imageBounce 2s ease-in-out infinite;
+}
+
+@keyframes imageBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* Estrelas flutuantes */
+.star {
+    position: absolute;
+    color: var(--accent);
+    font-size: 2rem;
+    animation: twinkle 3s ease-in-out infinite;
+    opacity: 0.7;
+    z-index: 2;
+}
+
+.star:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.star:nth-child(2) { top: 30%; right: 15%; animation-delay: 0.5s; }
+.star:nth-child(3) { top: 50%; left: 20%; animation-delay: 1s; }
+.star:nth-child(4) { top: 70%; right: 25%; animation-delay: 1.5s; }
+.star:nth-child(5) { top: 80%; left: 15%; animation-delay: 2s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 4;
+    max-width: 800px;
+    animation: bounceIn 1s ease-out;
+    margin-top: 2rem;
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3) translateY(-50px); }
+    50% { transform: scale(1.05) translateY(10px); }
+    70% { transform: scale(0.9) translateY(-5px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hero-title {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    background: var(--gradient-rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    text-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+    animation: titleFloat 3s ease-in-out infinite;
+    letter-spacing: -2px;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero-subtitle {
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--text);
+    margin-bottom: 2rem;
+    font-weight: 600;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+/* Collection Section */
+.collection-section {
+    padding: 4rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 15px rgba(255, 107, 157, 0.2);
+}
+
+.section-description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* NFT Grid */
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.nft-card {
+    background: var(--bg-card);
+    border-radius: 30px;
+    overflow: hidden;
+    border: 4px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    animation: fadeIn 0.6s ease-out;
+    box-shadow: var(--shadow);
+}
+
+.nft-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--gradient-rainbow);
+    border-radius: 30px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.nft-card:hover::before {
+    opacity: 1;
+}
+
+.nft-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary);
+}
+
+.nft-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffeef7, #e0f6ff);
+    position: relative;
+}
+
+.nft-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(197, 197, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nft-card:hover .nft-image-wrapper::after {
+    opacity: 1;
+}
+
+.nft-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nft-card:hover .nft-image {
+    transform: scale(1.15) rotate(2deg);
+}
+
+.nft-info {
+    padding: 1.5rem;
+    background: var(--bg-card);
+}
+
+.nft-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nft-id {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.nft-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.btn-opensea {
+    flex: 1;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 0.9rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-opensea::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-opensea:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-opensea:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(255, 107, 157, 0.2);
+    border-top-color: var(--primary);
+    border-right-color: var(--accent-3);
+    border-bottom-color: var(--secondary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 4px solid var(--accent);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(197, 197, 255, 0.1));
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+    transform: translateY(-3px);
+    background: var(--gradient);
+    color: white;
+}
+
+.footer-copyright {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav {
+        padding: 1rem;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    .nav-actions {
+        gap: 0.5rem;
+    }
+
+    .btn-wallet {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .nft-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .hero {
+        padding: 6rem 1rem 3rem;
+        margin-top: 200px;
+    }
+
+    .hero-myuniverse {
+        font-size: clamp(3rem, 12vw, 8rem);
+    }
+
+    .hero-image-wrapper {
+        max-width: 90%;
+    }
+
+    .clouds-container {
+        height: 200px;
+    }
+
+    .cloud1, .cloud2, .cloud3, .cloud4 {
+        transform: scale(0.7);
+    }
+}

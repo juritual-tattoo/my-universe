@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="light">
+    <title>ANIMEWRS - Create Your Digital Persona</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: #f8f9ff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* NAVEGAÇÃO MOBILE FIRST */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .logo {
+            font-size: 17px;
+            font-weight: 600;
+            color: #a78bfa;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .btn-contact {
+            background: #007AFF;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 14px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-contact:active {
+            transform: scale(0.96);
+            opacity: 0.8;
+        }
+
+        /* HERO SECTION - MOBILE FIRST */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #c4b5fd 0%, #fbcfe8 60%, #fecaca 100%);
+            padding: 80px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeitos de fundo sutis */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -20px); }
+        }
+
+        /* PERSONAGEM CENTRAL */
+        .hero-visual {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .character-main {
+            width: 100%;
+            aspect-ratio: 1;
+            animation: floatCharacter 4s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.12));
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%238b7fe8;stop-opacity:1" /><stop offset="100%" style="stop-color:%236b5fd8;stop-opacity:1" /></linearGradient></defs><ellipse cx="200" cy="280" rx="80" ry="90" fill="url(%23bodyGrad)"/><circle cx="200" cy="160" r="85" fill="%23f0ebff"/><ellipse cx="160" cy="120" rx="35" ry="45" fill="%238b7fe8"/><ellipse cx="240" cy="120" rx="35" ry="45" fill="%238b7fe8"/><ellipse cx="160" cy="120" rx="20" ry="30" fill="%236dd5ed"/><ellipse cx="240" cy="120" rx="20" ry="30" fill="%236dd5ed"/><ellipse cx="180" cy="160" rx="20" ry="28" fill="%232c1810"/><ellipse cx="220" cy="160" rx="20" ry="28" fill="%232c1810"/><ellipse cx="185" cy="155" rx="12" ry="18" fill="%238b4513"/><ellipse cx="225" cy="155" rx="12" ry="18" fill="%238b4513"/><circle cx="188" cy="152" r="6" fill="white"/><circle cx="228" cy="152" r="6" fill="white"/><ellipse cx="200" cy="180" rx="8" ry="6" fill="%23ffb6c1"/><path d="M 185 195 Q 200 205 215 195" stroke="%23ff69b4" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="140" cy="300" rx="30" ry="50" fill="url(%23bodyGrad)"/><ellipse cx="260" cy="300" rx="30" ry="50" fill="url(%23bodyGrad)"/><ellipse cx="280" cy="340" rx="25" ry="30" fill="%23ffb6e4"/><circle cx="280" cy="330" r="18" fill="%23ffe6f0"/><circle cx="275" cy="328" r="4" fill="%232c1810"/><circle cx="285" cy="328" r="4" fill="%232c1810"/><ellipse cx="280" cy="333" rx="3" ry="2" fill="%23ff69b4"/><ellipse cx="265" cy="320" rx="8" ry="12" fill="%23ffb6e4"/><ellipse cx="295" cy="320" rx="8" ry="12" fill="%23ffb6e4"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        @keyframes floatCharacter {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* CONTEÚDO */
+        .hero-content {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-pretitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 12px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 16px;
+            color: white;
+            letter-spacing: -2.5px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            font-weight: 400;
+            padding: 0 10px;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #ec4899;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .btn-icon {
+            font-size: 20px;
+        }
+
+        /* CARDS DE OPÇÕES */
+        .character-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .char-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100px;
+        }
+
+        .char-card:active {
+            transform: scale(0.95);
+        }
+
+        .char-preview {
+            background: linear-gradient(135deg, #fce7f3, #fef3c7);
+            height: 60px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .char-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 8px;
+            letter-spacing: -0.1px;
+        }
+
+        .btn-try {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-try:active {
+            transform: scale(0.95);
+        }
+
+        .results-link {
+            margin-top: 20px;
+            display: inline-block;
+            color: white;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            opacity: 0.9;
+            letter-spacing: -0.2px;
+        }
+
+        /* SECTION: PROJECTION - MOBILE FIRST */
+        .section-projection {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+            letter-spacing: -0.2px;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #ddd6fe 0%, #c7d2fe 100%);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card.emotions {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .card-tag {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            letter-spacing: -0.1px;
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card-content {
+            margin-top: auto;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+
+        .card-text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.5;
+            letter-spacing: -0.1px;
+        }
+
+        .card-image {
+            width: 100px;
+            height: 100px;
+            margin: 16px auto;
+            background: rgba(255,255,255,0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .card-footer {
+            margin-top: 12px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.85);
+            font-style: italic;
+            letter-spacing: -0.1px;
+        }
+
+        /* SECTION: DESIGN YOUR SPACE - MOBILE FIRST */
+        .section-design {
+            padding: 60px 20px;
+            background: linear-gradient(180deg, white 0%, #faf5ff 100%);
+        }
+
+        .design-header {
+            margin-bottom: 50px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-text p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+            letter-spacing: -0.2px;
+        }
+
+        .avatars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .avatar-circle {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .avatar-circle:active {
+            transform: scale(0.95);
+        }
+
+        /* FOOTER - MOBILE FIRST */
+        footer {
+            background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+            padding: 50px 20px 30px;
+            color: white;
+        }
+
+        .footer-content {
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.3px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .footer-column h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            opacity: 0.9;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 13px;
+            opacity: 0.8;
+            text-align: center;
+            letter-spacing: -0.1px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* TABLET E DESKTOP */
+        @media (min-width: 768px) {
+            nav {
+                padding: 20px 40px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 30px;
+                list-style: none;
+                align-items: center;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #6b7280;
+                font-weight: 500;
+                font-size: 15px;
+                transition: color 0.2s;
+                letter-spacing: -0.2px;
+            }
+
+            .nav-links a:hover {
+                color: #a78bfa;
+            }
+
+            .btn-contact {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+
+            .hero {
+                padding: 120px 40px 60px;
+            }
+
+            .hero-visual {
+                max-width: 400px;
+            }
+
+            .hero-title {
+                font-size: 72px;
+            }
+
+            .hero-subtitle {
+                font-size: 24px;
+            }
+
+            .section-projection,
+            .section-design {
+                padding: 80px 40px;
+            }
+
+            .section-title {
+                font-size: 42px;
+            }
+
+            .cards-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .feature-card:first-child {
+                grid-row: span 2;
+            }
+
+            .footer-nav {
+                flex-direction: row;
+                gap: 60px;
+            }
+
+            .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .social-links {
+                margin-top: 0;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            nav {
+                padding: 20px 60px;
+            }
+
+            .hero {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 60px;
+                padding: 120px 60px 80px;
+            }
+
+            .hero-content {
+                text-align: left;
+                max-width: 550px;
+            }
+
+            .hero-visual {
+                position: absolute;
+                right: 10%;
+                margin: 0;
+            }
+
+            .character-main {
+                width: 450px;
+                height: 450px;
+            }
+
+            .character-options {
+                position: absolute;
+                right: -120px;
+                top: 50%;
+                transform: translateY(-50%);
+                flex-direction: column;
+                margin-top: 0;
+            }
+
+            .char-card {
+                width: 110px;
+            }
+
+            .hero-title {
+                font-size: 90px;
+            }
+
+            .section-projection,
+            .section-design {
+                padding: 100px 60px;
+            }
+
+            .section-title {
+                font-size: 48px;
+            }
+
+            .section-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+
+            .section-description {
+                max-width: 350px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+
+            .feature-card:first-child {
+                grid-column: 1;
+                grid-row: span 2;
+            }
+
+            .feature-item {
+                flex-direction: row;
+                text-align: left;
+                gap: 60px;
+            }
+
+            .avatars-grid {
+                max-width: 400px;
+            }
+
+            .avatar-circle {
+                font-size: 50px;
+            }
+
+            .design-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+
+            footer {
+                padding: 80px 60px 40px;
+            }
+
+            .footer-content {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .footer-nav {
+                gap: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav>
+        <div class="logo">web lab.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#subscribe">Subscribe</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="btn-contact">Contact</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-visual">
+            <div class="character-main"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-pretitle">Create your digital persona</div>
+            <h1 class="hero-title">ANIMEWRS</h1>
+            <p class="hero-subtitle">Make wishes come true</p>
+            <p class="hero-description">
+                Choose your feeling, your mood, your story — we'll create a unique digital portrait that reflects your essence in the most unusual, aesthetic or chaotic way you wish.
+            </p>
+            <button class="btn-primary">
+                <span class="btn-icon">✨</span>
+                Generate your fantasy
+            </button>
+            <a href="#results" class="results-link">Check out our impressive results →</a>
+        </div>
+
+        <div class="character-options">
+            <div class="char-card">
+                <div class="char-preview">🐰</div>
+                <div class="char-label">Bunny girl</div>
+                <button class="btn-try">Try now</button>
+            </div>
+            <div class="char-card">
+                <div class="char-preview">🐻</div>
+                <div class="char-label">Bear boy</div>
+                <button class="btn-try">Try now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: PROJECTION -->
+    <section class="section-projection">
+        <div class="section-header">
+            <h2 class="section-title">Projection of the inner world</h2>
+            <p class="section-description">
+                Create characters, places, moods, favorite objects, emotional states and more.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="feature-card">
+                <div class="card-tags">
+                    <span class="card-tag">Universe</span>
+                    <span class="card-tag">Space</span>
+                    <span class="card-tag">Location</span>
+                </div>
+                <div class="card-icon">🌸</div>
+                <div class="card-image">🏞️</div>
+                <div class="card-content">
+                    <h3 class="card-title">Generate unique locations, cozy spaces, and surreal dreamlands</h3>
+                    <p class="card-text">Make it Ghibli</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-tags">
+                    <span class="card-tag">Objects</span>
+                    <span class="card-tag">Vibe</span>
+                </div>
+                <div class="card-icon">❤️</div>
+                <div class="card-image">🎭</div>
+                <div class="card-content">
+                    <h3 class="card-title">Curate their vibe & passions</h3>
+                    <p class="card-footer">Your avatar doesn't just look cool — they feel real</p>
+                </div>
+            </div>
+
+            <div class="feature-card emotions">
+                <div class="card-tags">
+                    <span class="card-tag">Emotions</span>
+                    <span class="card-tag">Charisma</span>
+                </div>
+                <div class="card-icon">✨</div>
+                <div class="card-image">😊</div>
+                <div class="card-content">
+                    <h3 class="card-title">Visualize how they feel: soft joy, quiet confidence, chaotic curiosity</h3>
+                    <p class="card-text">Make it AI-Metal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: DESIGN YOUR SPACE -->
+    <section class="section-design">
+        <div class="design-header">
+            <h2 class="section-title">Design your personal space.</h2>
+            <p class="section-description">
+                Here the creative process intertwines with mindfulness, turning self-expression into a continuous exploration of one's own identity and potential.
+            </p>
+        </div>
+
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon">✨</div>
+                <div class="feature-text">
+                    <h3>Self-exploration made visual</h3>
+                    <p>Discover hidden parts of yourself through color, style, and emotion</p>
+                </div>
+                <div class="avatars-grid">
+                    <div class="avatar-circle">😊</div>
+                    <div class="avatar-circle">🐻</div>
+                    <div class="avatar-circle">🦊</div>
+                    <div class="avatar-circle">🐰</div>
+                    <div class="avatar-circle">👧</div>
+                    <div class="avatar-circle">🐶</div>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-text">
+                    <h3>Creative therapy at your fingertips</h3>
+                    <p>Designing moods and spaces helps you relax, recharge, and explore freely, with no pressure</p>
+                </div>
+                <div class="avatars-grid">
+                    <div class="avatar-circle">😌</div>
+                    <div class="avatar-circle">🐱</div>
+                    <div class="avatar-circle">🐼</div>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🌱</div>
+                <div class="feature-text">
+                    <h3>It grows with you</h3>
+                    <p>Your avatar evolves with you — new traits, moods, spaces. Always changing, just like you</p>
+                </div>
+                <div class="avatars-grid">
+                    <div class="avatar-circle">🦁</div>
+                    <div class="avatar-circle">🐨</div>
+                    <div class="avatar-circle">🐹</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">web lab.</div>
+            </div>
+            <div class="footer-nav">
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <a href="#">Home</a>
+                    <a href="#">Products</a>
+                    <a href="#">About</a>
+                    <a href="#">Subscribe</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms And Conditions</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2025 web lab. All rights reserved.</div>
+            <div class="social-links">
+                <a href="#">📷 Instagram</a>
+                <a href="#">🐦 Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.btn-primary').addEventListener('click', () => {
+            alert('✨ Let\'s create your unique avatar!');
+        });
+
+        // Smooth scroll para links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animação de entrada dos cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Haptic feedback para botões (Safari iOS)
+        if ('vibrate' in navigator) {
+            document.querySelectorAll('button, .char-card, .avatar-circle').forEach(el => {
+                el.addEventListener('touchstart', () => {
+                    navigator.vibrate(10);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
